@@ -1,3 +1,4 @@
+```mermaid
 flowchart TD
     A[Controller Startup] --> B[Load Configuration]
     B --> C[Create Kubernetes Clientset]
@@ -53,3 +54,4 @@ flowchart TD
         A --> AM[Periodic Status]
         AM --> AN["Every 5 min:<br>Log allowedNS"]
     end
+```
