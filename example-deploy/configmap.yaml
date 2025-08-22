@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pod-annotator-config
+  namespace: kube-system
+data:
+  nsIncludeNamePatterns: "tenant-.*"
+  nsExcludeNames: "tenant-root"
+  annotationKey: "serviceHasExternalIp"
+  logLevel: "5"

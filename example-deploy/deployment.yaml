@@ -1,0 +1,34 @@
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pod-annotator
+  namespace: kube-system
+  labels:
+    app: pod-annotator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pod-annotator
+  template:
+    metadata:
+      labels:
+        app: pod-annotator
+    spec:
+      serviceAccountName: pod-annotator
+      containers:
+        - name: annotator
+          image: registry.example.com/annotator:6205908
+          resources:
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+            requests:
+              cpu: 50m
+              memory: 64Mi
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        fsGroup: 65532
